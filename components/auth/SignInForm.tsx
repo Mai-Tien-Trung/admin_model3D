@@ -1,74 +1,77 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "../../icons";
+import { EyeCloseIcon, EyeIcon } from "../../icons";
 import Label from "../form/Label";
 import Input from "../form/input/InputField";
-import Checkbox from "../form/input/Checkbox";
 import Button from "../ui/button/Button";
 
 export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!username || !password) {
-    alert("Please enter username and password!");
-    return;
-  }
-
-  try {
-    const res = await fetch("https://prm392-api.onrender.com/api/Auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
-
-    const data = await res.json();
-    console.log("Response:", data);
-
-    if (!res.ok || !data.success) {
-      throw new Error(data.message || "Login failed");
+    if (!username || !password) {
+      alert("Please enter username and password!");
+      return;
     }
 
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("username", data.user.username);
-    localStorage.setItem("role", data.user.role);
-    localStorage.setItem("userId", data.user.userId);
+    try {
+      const res = await fetch("https://prm392-api.onrender.com/api/Auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
 
-    alert("Login successful!");
-    navigate("/dashboard"); // hoặc "/home" tùy route
-  } catch (err: any) {
-    console.error("Error:", err);
-    alert(err.message || "Login failed. Please check your credentials.");
-  }
-};
+      const data = await res.json();
+      console.log("Response:", data);
 
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Login failed");
+      }
+
+      const userRole = data.user.role;
+
+      if (userRole !== "Admin") {
+        alert(" Access denied! Only Admins can access the dashboard.");
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("username", data.user.username);
+      localStorage.setItem("role", userRole);
+      localStorage.setItem("userId", data.user.userId);
+
+      alert("Welcome, Admin!");
+      navigate("/dashboard");
+    } catch (err: any) {
+      console.error("Error:", err);
+      alert(err.message || "Login failed. Please check your credentials.");
+    }
+  };
 
   return (
     <div className="flex flex-col flex-1">
-      <div className="w-full max-w-md pt-10 mx-auto">
-        
-      </div>
+      <div className="w-full max-w-md pt-10 mx-auto"></div>
 
       <div className="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
         <div>
           <div className="mb-5 sm:mb-8">
             <h1 className="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
-              Sign In
+              Admin Sign In
             </h1>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Enter your username and password to sign in!
+              Enter your admin credentials to access the dashboard.
             </p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
             <div className="space-y-6">
+              {/* Username */}
               <div>
                 <Label>
                   Username <span className="text-error-500">*</span>
@@ -82,6 +85,7 @@ export default function SignInForm() {
                 />
               </div>
 
+              {/* Password */}
               <div>
                 <Label>
                   Password <span className="text-error-500">*</span>
@@ -108,7 +112,7 @@ export default function SignInForm() {
                 </div>
               </div>
 
-             
+              {/* Button */}
               <div>
                 <Button className="w-full" size="sm" type="submit">
                   Sign in

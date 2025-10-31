@@ -25,27 +25,34 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  {
-    icon: <GridIcon />,
-    name: "Dashboard",
-    subItems: [{ name: "Dashboard", path: "/dashboard", pro: false }],
-  },
-  {
-    icon: <CalenderIcon />,
-    name: "Calendar",
-    path: "/calendar",
-  },
-  {
-    icon: <UserCircleIcon />,
-    name: "User Profile",
-    path: "/profile",
-  },
+  // {
+  //   icon: <GridIcon />,
+  //   name: "Dashboard",
+  //   subItems: [{ name: "Dashboard", path: "/dashboard", pro: false }],
+  // },
+  // {
+  //   icon: <CalenderIcon />,
+  //   name: "Calendar",
+  //   path: "/calendar",
+  // },
+  // {
+  //   icon: <UserCircleIcon />,
+  //   name: "User Profile",
+  //   path: "/profile",
+  // },
   
   {
     name: "Tables",
     icon: <TableIcon />,
-    subItems: [{ name: "Quản lí tài khoản", path: "/basic-tables", pro: false }],
-  },
+    subItems: [
+      { name: "Quản lí tài khoản", path: "/basic-tables", pro: false },
+    
+      { name: "Quản lí gói", path: "/basic-tables", pro: false }
+
+    
+    ],
+      
+    },
   {
     name: "Pages",
     icon: <PageIcon />,
@@ -290,36 +297,7 @@ const AppSidebar: React.FC = () => {
     !isExpanded && !isHovered ? "lg:justify-center" : "justify-start"
   }`}
 >
-  <button
-    onClick={() => window.location.reload()}
-    className="focus:outline-none"
-  >
-    {isExpanded || isHovered || isMobileOpen ? (
-      <>
-        <img
-          className="dark:hidden"
-          src="/images/logo/greencare1.svg"
-          alt="Logo"
-          width={150}
-          height={40}
-        />
-        <img
-          className="hidden dark:block"
-          src="/images/logo/greencare1.svg"
-          alt="Logo"
-          width={150}
-          height={40}
-        />
-      </>
-    ) : (
-      <img
-        src="/images/logo/greencare1.svg"
-        alt="Logo"
-        width={150}
-        height={150}
-      />
-    )}
-  </button>
+  
 </div>
 
       <div className="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">

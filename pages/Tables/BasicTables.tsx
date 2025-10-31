@@ -2,6 +2,7 @@ import PageBreadcrumb from "../../components/common/PageBreadCrumb";
 import ComponentCard from "../../components/common/ComponentCard";
 import PageMeta from "../../components/common/PageMeta";
 import BasicTableOne from "../../components/tables/BasicTables/BasicTableOne";
+import MembershipTable from "../../components/tables/MembershipTable";
 
 export default function BasicTables() {
   return (
@@ -15,6 +16,10 @@ export default function BasicTables() {
         <ComponentCard title="Basic Table 1">
           <BasicTableOne />
         </ComponentCard>
+        <ComponentCard title="Membership Packages">
+  <MembershipTable />
+</ComponentCard>
+
       </div>
     </>
   );
